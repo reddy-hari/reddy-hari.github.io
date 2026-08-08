@@ -1,0 +1,63 @@
+{%- assign years = include.pubs | group_by: "year" -%}
+{%- for year in years %}
+<section class="pub-year">
+  <h3>{{ year.name }}</h3>
+
+  {%- for pub in year.items %}
+  <div class="pub">
+    <div class="pub-title">
+      {{ pub.title }}
+      {%- if pub.selected %}<span class="pub-selected" title="Selected publication">&#9733;</span>{% endif -%}
+    </div>
+
+    {%- if pub.authors %}
+    <div class="pub-authors">
+      {%- assign me_first = site.data.research.author_name | split: " " | first -%}
+      {%- assign me_last = site.data.research.author_name | split: " " | last -%}
+      {%- for author in pub.authors -%}
+        {%- if author contains me_first and author contains me_last -%}
+          <span class="pub-me">{{ author }}</span>
+        {%- else -%}
+          {{ author }}
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if pub.venue %}<div class="pub-venue">{{ pub.venue }}</div>{% endif -%}
+
+    {%- if pub.published or pub.application_number %}
+    <div class="pub-meta">
+      {%- if pub.published %}Published {{ pub.published }}{% endif -%}
+      {%- if pub.published and pub.application_number %} &middot; {% endif -%}
+      {%- if pub.application_number %}Application No. {{ pub.application_number }}{% endif -%}
+    </div>
+    {%- endif -%}
+
+    {%- assign links = "pdf,doi,arxiv,code,slides,bib" | split: "," -%}
+    {%- assign has_link = false -%}
+    {%- for name in links %}{% if pub[name] %}{% assign has_link = true %}{% endif %}{% endfor -%}
+    {%- if has_link %}
+    <div class="pub-links">
+      {%- for name in links -%}
+        {%- if pub[name] -%}
+          {%- assign href = pub[name] -%}
+          {%- unless href contains "://" %}{% assign href = href | relative_url %}{% endunless -%}
+          <a class="pub-link" href="{{ href }}">{{ name | upcase }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    {%- if pub.abstract %}
+    <details class="pub-abstract">
+      <summary>abstract</summary>
+      <p>{{ pub.abstract }}</p>
+    </details>
+    {%- endif -%}
+  </div>
+  {%- endfor -%}
+
+</section>
+{%- endfor -%}

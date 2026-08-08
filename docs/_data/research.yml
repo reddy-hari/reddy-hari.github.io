@@ -1,11 +1,16 @@
 # Publications. The /research/ page renders everything below automatically,
+# split into a "Research Papers" section and a "Patents" section, each
 # grouped by year, newest first. Add or delete entries freely.
 #
 # Only `title` and `year` are required. Every other field is optional and is
 # simply omitted from the page when absent.
 #
+#   type:     "paper" (default, shown under Research Papers) or "patent"
+#             (shown under Patents).
 #   authors:  list of names. Any name matching `author_name` below is bolded.
-#   venue:    journal, conference, or publisher
+#   venue:    journal, conference, publisher, or (for patents) the filing office.
+#   published: full filing/publication date, shown next to application_number.
+#   application_number: patent application number.
 #   abstract: shown behind a collapsible "abstract" toggle
 #   pdf / doi / arxiv / code / slides / bib:  each renders a link button.
 #             `pdf` may be a site path (/assets/pdf/foo.pdf) or a full URL.
@@ -36,6 +41,7 @@ author_name: Hari Reddy
 
 publications:
   - title: "Overview of algorithms in educational data mining for higher education: An application perspective"
+    type: paper
     authors:
       - Dipesh Walte
       - Hari Reddy
@@ -46,3 +52,17 @@ publications:
     abstract: >-
       Even with the ever increasing Data Generated in the Higher Educational Sector, most of the colleges still use classic statistical and regression techniques for Decision Making purpose. Educational Data Mining (EDM) proposes various approaches to procure meaningful information and eventually knowledge which would greatly benefit the Higher Educational Institutes to Improve the function of their various activities. We intend to summarise the various applications of these techniques.
     selected: true
+
+  - title: "Automatic Categorization, Visualisation and Analysis of a Learner and Learner’s Community Knowledge Based on YouTube History"
+    type: patent
+    authors:
+      - Dipesh Ramdas Walte
+      - Pramod P M
+      - Hari Krishna Reddy
+      - Dhanesh Ramdas Walte
+      - Nilesh Jadhav
+    year: 2023
+    application_number: "202321038209"
+    venue: Office of the Controller General of Patents, Designs & Trade Marks, Department for Promotion of Industry and Internal Trade, Ministry of Commerce & Industry, Government of India
+    abstract: >-
+      YouTube is has become a major source of learning across the world. YouTube provides creator analytics but it does not provide learner’s analytics. We seek to bring about a change in content consumption patterns by providing awareness about a learner’s consumption. Learner can also get notes in the form of a mind map and the best thing is that they are automatically categorized in different domains. The community mind map or the shared second brain could be used to foster interesting discussions, learning from one another and encouraging an overall curious atmosphere.

@@ -126,8 +126,9 @@ html[data-theme="dark"] {
 
   // ---- Research / publications page ----
   .pubs-empty,
+  .pub-meta,
   .pub-abstract > summary { color: $dark-muted; }
-  .pub-year > h2   { border-bottom-color: $dark-border; }
+  .pub-year > h3   { border-bottom-color: $dark-border; }
   .pub             { border-left-color: $dark-border; }
   .pub::before     { background: $dark-link; }
   .pub-venue       { color: $dark-link; }

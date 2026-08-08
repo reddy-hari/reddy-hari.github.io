@@ -2,14 +2,22 @@
 layout: default
 ---
 {%- assign data = site.data.research -%}
-{%- assign pubs = data.publications | sort: "year" | reverse -%}
+{%- assign papers = data.publications | where_exp: "p", "p.type != 'patent'" | sort: "year" | reverse -%}
+{%- assign patents = data.publications | where_exp: "p", "p.type == 'patent'" | sort: "year" | reverse -%}
 <style>
   .pubs { max-width: 46rem; }
   .pubs-intro { margin-bottom: 2rem; }
 
-  .pub-year { margin-top: 2.4rem; }
-  .pub-year > h2 {
-    font-size: 1.3rem;
+  .pub-type { margin-top: 3rem; }
+  .pub-type:first-of-type { margin-top: 0; }
+  .pub-type > h2 {
+    font-size: 1.6rem;
+    margin-bottom: .3rem;
+  }
+
+  .pub-year { margin-top: 1.8rem; }
+  .pub-year > h3 {
+    font-size: 1.1rem;
     border-bottom: 1px solid #e8e8e8;
     padding-bottom: .3rem;
     margin-bottom: 1.2rem;
@@ -34,6 +42,7 @@ layout: default
   .pub-authors { font-size: .95rem; margin-top: .15rem; }
   .pub-authors .pub-me { font-weight: 600; }
   .pub-venue { color: #2a7ae2; font-size: .95rem; margin-top: .15rem; }
+  .pub-meta { color: #828282; font-size: .85rem; margin-top: .3rem; }
   .pub-selected { color: #d99100; margin-left: .35rem; }
 
   .pub-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
@@ -59,62 +68,23 @@ layout: default
   {%- assign intro = content | strip -%}
   {%- if intro != "" %}<div class="pubs-intro">{{ content }}</div>{% endif -%}
 
-  {%- if pubs == empty %}
+  {%- if papers == empty and patents == empty %}
   <p class="pubs-empty">No publications listed yet.</p>
   {%- else -%}
 
-  {%- assign years = pubs | group_by: "year" -%}
-  {%- for year in years %}
-  <section class="pub-year">
-    <h2>{{ year.name }}</h2>
-
-    {%- for pub in year.items %}
-    <div class="pub">
-      <div class="pub-title">
-        {{ pub.title }}
-        {%- if pub.selected %}<span class="pub-selected" title="Selected publication">&#9733;</span>{% endif -%}
-      </div>
-
-      {%- if pub.authors %}
-      <div class="pub-authors">
-        {%- for author in pub.authors -%}
-          {%- if author == data.author_name -%}
-            <span class="pub-me">{{ author }}</span>
-          {%- else -%}
-            {{ author }}
-          {%- endif -%}
-          {%- unless forloop.last %}, {% endunless -%}
-        {%- endfor -%}
-      </div>
-      {%- endif -%}
-
-      {%- if pub.venue %}<div class="pub-venue">{{ pub.venue }}</div>{% endif -%}
-
-      {%- assign links = "pdf,doi,arxiv,code,slides,bib" | split: "," -%}
-      {%- assign has_link = false -%}
-      {%- for name in links %}{% if pub[name] %}{% assign has_link = true %}{% endif %}{% endfor -%}
-      {%- if has_link %}
-      <div class="pub-links">
-        {%- for name in links -%}
-          {%- if pub[name] -%}
-            {%- assign href = pub[name] -%}
-            {%- unless href contains "://" %}{% assign href = href | relative_url %}{% endunless -%}
-            <a class="pub-link" href="{{ href }}">{{ name | upcase }}</a>
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-      {%- endif -%}
-
-      {%- if pub.abstract %}
-      <details class="pub-abstract">
-        <summary>abstract</summary>
-        <p>{{ pub.abstract }}</p>
-      </details>
-      {%- endif -%}
-    </div>
-    {%- endfor -%}
-
+  {%- if papers != empty %}
+  <section class="pub-type">
+    <h2>Research Papers</h2>
+    {%- include pub-list.html pubs=papers %}
   </section>
-  {%- endfor -%}
+  {%- endif -%}
+
+  {%- if patents != empty %}
+  <section class="pub-type">
+    <h2>Patents</h2>
+    {%- include pub-list.html pubs=patents %}
+  </section>
+  {%- endif -%}
+
   {%- endif -%}
 </article>
