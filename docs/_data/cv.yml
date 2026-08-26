@@ -103,7 +103,7 @@ sections:
           ]
       - title: Software Engineer (Research Assistant)
         subtitle: The University of Texas at Arlington Research Institute
-        date: March 2022 - March 2024
+        date: March 2019 - March 2020
         description:
           - Developed cross-platform interfaces for medical device prototypes, bridging hardware and software to bring research concepts to functional products.
           - Built patient data reporting and analytics portals with interactive reports and graph visualizations for online viewing.
@@ -131,7 +131,7 @@ sections:
         tags: [React, Node, Java, SQL Server, Selenium, Tosca, Azure DevOps]
       - title: Software Engineer
         subtitle: GO MO Group
-        date: May 2015 - December 2017
+        date: May 2014 - May 2015
         description:
           - Developed and maintained responsive, cross-browser websites for client businesses, building custom UI and web functionality while upholding brand and client standards.
           - Executed SEO strategies that improved search rankings and organic visibility across multiple client websites.
