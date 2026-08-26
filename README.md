@@ -33,8 +33,8 @@ except for `_config.yml`, which requires restarting the server.
 ```text
 docs/
 ├── _config.yml       # site settings (title, nav, plugins)
-├── _data/            # structured content (cv.yml, activities.yml)
-├── _includes/        # head/header/footer partials
+├── _data/            # structured content (cv.yml, activities.yml, research.yml)
+├── _includes/        # head/header/footer/pub-list partials
 ├── _layouts/         # page templates (cv, research, activities, …)
 ├── assets/main.scss  # styles (Minima + dark theme + overrides)
 ├── *.markdown        # the pages themselves (about, research, cv, …)
