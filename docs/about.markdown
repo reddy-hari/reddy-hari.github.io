@@ -7,7 +7,7 @@ permalink: /
 
 # Hari Reddy
 
-Full Stack Developer at [Zions Bancorporation](https://www.linkedin.com/company/zions-bancorporation) · Author, [A College Diary](https://www.amazon.com/dp/1544820321?lv=shuf&channelId=500&plpRedirect=mhFallback) · Rated [NCTTA](https://www.nctta.org/) Alumnus
+Full Stack Developer at [Zions Bancorporation](https://www.linkedin.com/company/zions-bancorporation) · Rated [NCTTA](https://www.nctta.org/) Alumnus
 
 ![Hari Reddy]({{ '/assets/img/profile.jpg' | relative_url }}){:.profile}
 
@@ -19,4 +19,4 @@ I like owning problems end to end, from data model to API to the interface someo
 
 Please feel free to browse my [curriculum vitae]({{ '/cv/' | relative_url }}) which lays out my entire journey that includes all the companies I've worked at, my roles, and the technologies behind it all.
 
-Outside of work, I'm a jack of many trades — a former footballer who once dreamed of going pro, a collegiate table tennis alumnus, a sometime writer of poetry and stories, a PC-building tech enthusiast, a decent cook and handyman, and a lover of good anime, stories, music, among other things. However, my best gigs are at home as a husband, dad, and loyal servant to a French Bulldog.
+Outside of work, I'm a jack of many trades — a sometime writer of poetry and stories, a collegiate table tennis alumnus, a PC-building tech enthusiast, a decent cook and handyman, a former footballer who once dreamed of going pro, and a pop culture fan. However, my best gigs are at home as a husband, dad, and loyal servant to a French Bulldog.

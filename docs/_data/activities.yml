@@ -13,14 +13,6 @@
 # a leading `#`, or starts with `[` or `{` — YAML reads those as syntax.
 
 activities:
-  - name: A College Diary
-    tagline: Author — Hari Reddy
-    description: >-
-      A book I wrote and published — a coming-of-age story drawn from college life.
-    links:
-      - label: Amazon
-        url: https://www.amazon.com/dp/1544820321?lv=shuf&channelId=500&plpRedirect=mhFallback
-
   - name: Table Tennis Collegiate player
     tagline: "NCTTA Player #17378 — Rated 745"
     description: >-
