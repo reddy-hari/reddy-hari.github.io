@@ -18,7 +18,8 @@ basics:
       url: https://www.linkedin.com/in/reddyharikrishna/
 
 # Each section has a `title`, a `type`, and `items`.
-#   type: timeline  -> title / subtitle / date / description(list) / tags(list, optional)
+#   type: timeline  -> title / subtitle / date / employment(optional) / description(list) / tags(list, optional)
+#                      employment is shown right-aligned on the subtitle line (e.g. Full-time, Contract)
 #   type: tags      -> a flat list of skill strings grouped by `name`
 #   type: certs     -> title / issuer / date / expires(optional) / url
 sections:
@@ -44,6 +45,7 @@ sections:
       - title: Software Engineer
         subtitle: Zions Bancorporation
         date: March 2024 – Present
+        employment: Full-time
         description:
           - Designed and developed core microservices and APIs for metadata exchange and governance integration, driving the architecture toward an event-driven, API-first model.
           - Owned the technical operation and enhancement of enterprise data governance platforms — Collibra for cataloging and BigID for discovery and classification — including integrations with custom-built solutions.
@@ -65,6 +67,7 @@ sections:
       - title: Software Engineer
         subtitle: Financial Industry Regulatory Authority
         date: March 2022 - March 2024
+        employment: Contract
         description:
           - Built internal tooling and data pipelines that transformed raw, undelimited data into standardized, analytics-ready reports powering business intelligence and reporting across the organization.
           - Developed query engine and ETL features that let technical teams define custom data flows, combine multiple sources, and process large-scale datasets efficiently.
@@ -85,6 +88,7 @@ sections:
       - title: Software Engineer
         subtitle: Microsoft
         date: March 2020 - March 2022
+        employment: Contract
         description:
           - Developed feature enhancements for a large-scale enterprise B2B product within the Microsoft Dynamics 365 suite, contributing to a product used by customers worldwide.
           - Built accessible, standards-compliant UI components with a strong focus on WCAG and accessibility (A11y) best practices.
@@ -104,6 +108,7 @@ sections:
       - title: Software Engineer (Research Assistant)
         subtitle: The University of Texas at Arlington Research Institute
         date: March 2019 - March 2020
+        employment: Part-time
         description:
           - Developed cross-platform interfaces for medical device prototypes, bridging hardware and software to bring research concepts to functional products.
           - Built patient data reporting and analytics portals with interactive reports and graph visualizations for online viewing.
@@ -123,6 +128,7 @@ sections:
       - title: Software Engineer
         subtitle: Accenture
         date: May 2015 - December 2017
+        employment: Full-time
         description:
           - Developed modules for a healthcare claims analytics application, enabling users to retrieve, view, amend, and process claim requests across a full-stack architecture.
           - Built and maintained a government eligibility enforcement portal handling claims for child support, unemployment, and other public benefit services.
@@ -132,6 +138,7 @@ sections:
       - title: Software Engineer
         subtitle: GO MO Group
         date: May 2014 - May 2015
+        employment: Contract
         description:
           - Developed and maintained responsive, cross-browser websites for client businesses, building custom UI and web functionality while upholding brand and client standards.
           - Executed SEO strategies that improved search rankings and organic visibility across multiple client websites.

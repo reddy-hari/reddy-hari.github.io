@@ -113,7 +113,8 @@ html[data-theme="dark"] {
   // ---- CV page ----
   .cv-label,
   .cv-contact,
-  .cv-item-date    { color: $dark-muted; }
+  .cv-item-date,
+  .cv-item-type    { color: $dark-muted; }
   .cv-section > h2 { border-bottom-color: $dark-border; }
   .cv-item         { border-left-color: $dark-border; }
   .cv-item::before,

@@ -45,7 +45,16 @@ layout: default
   }
   .cv-item-title { font-weight: 600; }
   .cv-item-date { font-size: .85rem; color: #828282; white-space: nowrap; }
-  .cv-item-subtitle { color: #2a7ae2; font-size: .95rem; margin-bottom: .3rem; }
+  .cv-item-sub {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .3rem;
+    margin-bottom: .3rem;
+  }
+  .cv-item-subtitle { color: #2a7ae2; font-size: .95rem; }
+  .cv-item-type { font-size: .85rem; color: #828282; white-space: nowrap; margin-left: auto; }
   .cv-item ul { margin: .3rem 0 0; padding-left: 1.1rem; }
   .cv-item li { margin-bottom: .2rem; }
   .cv-item-tags { margin-top: .6rem; }
@@ -103,7 +112,12 @@ layout: default
           <span class="cv-item-title">{{ item.title }}</span>
           {%- if item.date %}<span class="cv-item-date">{{ item.date }}</span>{% endif -%}
         </div>
-        {%- if item.subtitle %}<div class="cv-item-subtitle">{{ item.subtitle }}</div>{% endif -%}
+        {%- if item.subtitle or item.employment %}
+        <div class="cv-item-sub">
+          {%- if item.subtitle %}<span class="cv-item-subtitle">{{ item.subtitle }}</span>{% endif -%}
+          {%- if item.employment %}<span class="cv-item-type">{{ item.employment }}</span>{% endif -%}
+        </div>
+        {%- endif -%}
         {%- if item.description %}
         <ul>
           {%- for line in item.description %}<li>{{ line }}</li>{% endfor -%}
