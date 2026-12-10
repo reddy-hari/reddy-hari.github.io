@@ -5,7 +5,6 @@ layout: default
 {%- assign papers = data.publications | where_exp: "p", "p.type != 'patent'" | sort: "year" | reverse -%}
 {%- assign patents = data.publications | where_exp: "p", "p.type == 'patent'" | sort: "year" | reverse -%}
 <style>
-  .pubs { max-width: 46rem; }
   .pubs-intro { margin-bottom: 2rem; }
 
   .pub-type { margin-top: 3rem; }

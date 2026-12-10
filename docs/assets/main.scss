@@ -6,6 +6,9 @@
 // Set before the import so it overrides Minima's !default value.
 $base-font-family: "Ubuntu", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 
+// Wider page wrapper than Minima's 800px default, for more room per line.
+$content-width: 1000px;
+
 @import "minima";
 
 // =====================================================================
@@ -155,25 +158,12 @@ html[data-theme="dark"] {
   }
 
   // ---- Activities page ----
-  .acts-empty   { color: $dark-muted; }
-  .act {
-    background: $dark-surface;
-    border-color: $dark-border;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
-    &:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
-  }
-  .act-tagline  { color: $dark-link; }
-  .act-pill {
-    background: lighten($dark-surface, 5%);
-    border-color: $dark-border;
-    color: $dark-muted;
-  }
-  .act-link {
-    background: lighten($dark-surface, 5%);
-    border-color: $dark-border;
-    color: $dark-text;
-    &:hover { background: lighten($dark-surface, 10%); color: #ffffff; }
-  }
+  .acts-empty,
+  .act-date,
+  .act-meta       { color: $dark-muted; }
+  .acts-line::before { background: $dark-border; }
+  .act::before    { background: $dark-link; box-shadow: 0 0 0 3px $dark-bg; }
+  .act-tagline    { color: $dark-link; }
 }
 
 // =====================================================================

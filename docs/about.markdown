@@ -15,7 +15,7 @@ I'm a software engineer specializing in **data governance and compliance automat
 
 At **Zions Bancorporation**, I design the microservices and APIs that connect the bank's enterprise governance platforms with custom-built tooling. I helped build a self-service Governance Portal that automates data discovery, classification, attestation, and compliance across the data lake and enterprise data warehouse. I also serve as my team's security champion, turning new governance standards and policies into automated controls.
 
-Previously at **Microsoft**, I shipped features for Dynamics 365, an enterprise platform used by businesses worldwide, building accessible, WCAG-compliant interfaces and establishing the team's automated testing and CI infrastructure from the ground up.
+Before Zions, I spent a decade building software where failure has real consequences: features for a global enterprise SaaS platform, with WCAG-compliant interfaces and automated testing and CI infrastructure built from the ground up; data pipelines and query-engine features that turn a financial regulator's raw data into analytics-ready reports; software for medical device prototypes; and healthcare-claims and public-benefits systems for child support and unemployment.
 
 My [CV]({{ '/cv/' | relative_url }}) lists every role and the technology behind it.
 

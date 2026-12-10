@@ -156,32 +156,6 @@ sections:
   #       description:
   #         - What it does and why it matters.
 
-  # High-level capability areas. The concrete stack per role lives in the
-  # `tags` on each Experience item above — no need to repeat it here.
-  # A group with no `name` renders as one flat, uncategorized block.
-  - title: Skills
-    type: tags
-    items:
-      - tags:
-          [
-            Front End,
-            Back End,
-            RDBMS,
-            NoSQL,
-            GCP,
-            Azure,
-            AWS,
-            SaaS,
-            IaC,
-            DevOps,
-            LLMs,
-            RAG,
-            MCP,
-            Agentic AI,
-            Prompt Engineering,
-            Vector Databases,
-          ]
-
   # `expires` is optional — omit it for credentials that never lapse.
   - title: Certifications
     type: certs

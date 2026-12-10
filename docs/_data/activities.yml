@@ -1,22 +1,37 @@
 # Extracurricular activities. The /activities/ page renders everything below
-# automatically. Add or delete entries freely.
+# as a center-line timeline, alternating left and right in the order listed
+# (put the newest first). Add or delete entries freely.
 #
 # Only `name` is required. Every other field is optional and is simply omitted
 # from the page when absent.
 #
+#   date:        when it happened, shown above the name (e.g. 2018, Sep – Oct 2018)
 #   tagline:     short line shown under the name (e.g. a role or one-liner)
 #   description: a sentence or two of detail
-#   meta:        list of small facts shown as pills (ids, ratings, dates, …)
-#   links:       list of { label, url } — each renders a link button
+#   meta:        list of small facts shown in one muted line (ids, ratings, …)
+#   links:       list of { label, url } — each renders as a link in a list
 #
 # Wrap a value in "double quotes" if it contains a colon followed by a space,
 # a leading `#`, or starts with `[` or `{` — YAML reads those as syntax.
 
 activities:
   - name: Table Tennis Collegiate player
+    date: "2018"
     tagline: "NCTTA Player #17378 — Rated 745"
     description: >-
       Represented UT Arlington at the NCTTA College Tournament '18 at Wesleyan.
     links:
       - label: National Collegiate Table Tennis Association
         url: https://www.nctta.org/
+
+  - name: Contributing Opinion Writer, The Shorthorn
+    date: Sep – Oct 2018
+    tagline: Volunteer · UT Arlington Student Newspaper
+    description: >-
+      Wrote opinion columns for The Shorthorn's CommUNITY Voices series while
+      a computer science graduate student at UT Arlington.
+    links:
+      - label: For foreign nationals, America is a land of opportunity
+        url: https://www.theshorthorn.com/opinion/opinion-for-foreign-nationals-america-is-a-land-of-opportunity/article_0ca389be-bac2-11e8-a21a-7f5a498ac58e.html
+      - label: The illusory connection between happiness and material success
+        url: https://www.theshorthorn.com/opinion/opinion-the-illusory-connection-between-happiness-and-material-success/article_28d824ba-c5ac-11e8-9a01-e3d09d559cab.html
