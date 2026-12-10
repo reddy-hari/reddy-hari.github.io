@@ -7,16 +7,16 @@ permalink: /
 
 # Hari Reddy
 
-Full Stack Developer at [Zions Bancorporation](https://www.linkedin.com/company/zions-bancorporation) · Rated [NCTTA](https://www.nctta.org/) Alumnus
+Senior Software Engineer, Data Governance Platforms · [Zions Bancorporation](https://www.linkedin.com/company/zions-bancorporation)
 
 ![Hari Reddy]({{ '/assets/img/profile.jpg' | relative_url }}){:.profile}
 
-I'm a Senior Software Engineer with more than 10 years of experience building software across a wide range of industries and technology stacks.
+I'm a software engineer specializing in **data governance and compliance automation for regulated industries**. For more than a decade I've built systems where correctness, auditability, and accessibility are requirements, not nice-to-haves: in banking, financial regulation, enterprise SaaS, healthcare, and public-sector services.
 
-More than any particular stack, what I've carried from domain to domain is a knack for dropping into a complex, unfamiliar problem space and turning it into software that works, scales, and lasts. That's exactly the kind of experience I can bring to bear on enabling the development and delivery of all kinds of applications.
+At **Zions Bancorporation**, I design the microservices and APIs that connect the bank's enterprise governance platforms with custom-built tooling. I helped build a self-service Governance Portal that automates data discovery, classification, attestation, and compliance across the data lake and enterprise data warehouse. I also serve as my team's security champion, turning new governance standards and policies into automated controls.
 
-I like owning problems end to end, from data model to API to the interface someone actually uses. I care about the craft: accessible UIs, clean architectures, and systems built to evolve rather than just ship.
+Previously at **Microsoft**, I shipped features for Dynamics 365, an enterprise platform used by businesses worldwide, building accessible, WCAG-compliant interfaces and establishing the team's automated testing and CI infrastructure from the ground up.
 
-Please feel free to browse my [curriculum vitae]({{ '/cv/' | relative_url }}) which lays out my entire journey that includes all the companies I've worked at, my roles, and the technologies behind it all.
+My [CV]({{ '/cv/' | relative_url }}) lists every role and the technology behind it.
 
-Outside of work, I'm a jack of many trades — a sometime writer of poetry and stories, a collegiate table tennis alumnus, a PC-building tech enthusiast, a decent cook and handyman, a former footballer who once dreamed of going pro, and a pop culture fan. However, my best gigs are at home as a husband, dad, and loyal servant to a French Bulldog.
+Outside of work, I build PCs, fix whatever breaks around the house, and split my downtime between fiction, manga, anime, and video games. In a past life I was set on going pro in football or table tennis; I've since played more sports than I can count and retired, undefeated, from both careers I never actually started. My best role is at home, as a husband, dad, and loyal servant to a French Bulldog.

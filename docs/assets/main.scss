@@ -124,6 +124,20 @@ html[data-theme="dark"] {
     background: $dark-surface;
     border-color: $dark-border;
   }
+  .cv-certs {
+    color: $dark-text;
+    tr:nth-child(even) { background: none; }
+    th, td { background: none; border-color: $dark-border; }
+    th { color: $dark-muted; }
+  }
+  .cv-cert-issuer { color: $dark-link; }
+  .cv-cert-date,
+  .cv-cert-link,
+  .cv-cert-link:visited { color: $dark-muted; }
+  .cv-cert-link:hover   { color: $dark-link; }
+  .cv-col-resizer::after { background: $dark-border; }
+  .cv-col-resizer:hover::after,
+  .cv-col-resizer.is-active::after { background: $dark-link; }
 
   // ---- Research / publications page ----
   .pubs-empty,

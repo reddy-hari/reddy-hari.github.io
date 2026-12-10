@@ -60,21 +60,71 @@ layout: default
   .cv-item-tags { margin-top: .6rem; }
 
   /* certifications */
-  .cv-cert { margin-bottom: 1rem; }
-  .cv-cert:last-child { margin-bottom: 0; }
-  .cv-cert-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: .3rem;
+  .cv-certs-wrap { overflow-x: auto; }
+  .cv-certs {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+    font-size: .9rem;
+    margin: 0;
   }
-  .cv-cert-title { font-weight: 600; }
-  .cv-cert-date { font-size: .85rem; color: #828282; white-space: nowrap; }
-  .cv-cert-meta { font-size: .95rem; color: #828282; }
+  .cv-certs th,
+  .cv-certs td {
+    border: 0;
+    border-bottom: 1px solid #e8e8e8;
+    background: none;
+    padding: .45rem .6rem;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .cv-certs tr:nth-child(even) { background: none; }
+  .cv-certs th {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #828282;
+  }
+  .cv-certs th:first-child,
+  .cv-certs td:first-child { padding-left: 0; }
+  .cv-certs th:last-child,
+  .cv-certs td:last-child { padding-right: 0; text-align: center; width: 1.5rem; }
+  .cv-certs th { position: relative; }
+  .cv-certs.is-resized { table-layout: fixed; width: auto; }
+  .cv-certs.is-resized td { overflow: hidden; text-overflow: ellipsis; }
+  .cv-col-resizer {
+    position: absolute;
+    top: 0; right: -4px; bottom: 0;
+    width: 8px;
+    cursor: col-resize;
+    touch-action: none;
+    z-index: 1;
+  }
+  .cv-col-resizer::after {
+    content: "";
+    position: absolute;
+    top: 25%; bottom: 25%; left: 3px;
+    width: 2px;
+    background: #d0d0d0;
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .cv-certs thead:hover .cv-col-resizer::after { opacity: 1; }
+  .cv-col-resizer:hover::after,
+  .cv-col-resizer.is-active::after { opacity: 1; background: #2a7ae2; }
   .cv-cert-issuer { color: #2a7ae2; }
-  .cv-cert-meta a { color: inherit; }
-  .cv-cert-meta span + span::before { content: "·"; margin: 0 .4rem; }
+  .cv-cert-date { white-space: nowrap; color: #828282; }
+  .cv-cert-link { display: inline-flex; color: #828282; }
+  .cv-cert-link:visited { color: #828282; }
+  .cv-cert-link:hover { color: #2a7ae2; }
+  .cv-cert-link svg { width: 1rem; height: 1rem; }
+  .cv-sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 
   /* tags */
   .cv-tag-group { margin-bottom: .9rem; }
@@ -132,21 +182,84 @@ layout: default
       {%- endfor -%}
 
     {%- elsif section.type == "certs" %}
-      {%- for item in section.items %}
-      <div class="cv-cert">
-        <div class="cv-cert-head">
-          <span class="cv-cert-title">{{ item.title }}</span>
-          <span class="cv-cert-date">
-            {%- if item.date %}{{ item.date }}{% endif -%}
-            {%- if item.expires %} – {{ item.expires }}{% endif -%}
-          </span>
-        </div>
-        <div class="cv-cert-meta">
-          {%- if item.issuer %}<span class="cv-cert-issuer">{{ item.issuer }}</span>{% endif -%}
-          {%- if item.url %}<span><a href="{{ item.url }}">View credential</a></span>{% endif -%}
-        </div>
+      <div class="cv-certs-wrap">
+        <table class="cv-certs">
+          <thead>
+            <tr>
+              <th scope="col">Name<span class="cv-col-resizer" aria-hidden="true"></span></th>
+              <th scope="col">Issuing authority<span class="cv-col-resizer" aria-hidden="true"></span></th>
+              <th scope="col">Certified<span class="cv-col-resizer" aria-hidden="true"></span></th>
+              <th scope="col">Expires<span class="cv-col-resizer" aria-hidden="true"></span></th>
+              <th scope="col"><span class="cv-sr-only">Credential</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in section.items %}
+            <tr>
+              <td>{{ item.title }}</td>
+              <td class="cv-cert-issuer">{{ item.issuer }}</td>
+              <td class="cv-cert-date">{{ item.date }}</td>
+              <td class="cv-cert-date">{% if item.expires %}{{ item.expires }}{% else %}No expiry{% endif %}</td>
+              <td>
+                {%- if item.url %}
+                <a class="cv-cert-link" href="{{ item.url }}" title="View credential" aria-label="View credential: {{ item.title }}" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+                {%- endif -%}
+              </td>
+            </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
       </div>
-      {%- endfor -%}
+      <script>
+        // Drag a header's right edge to resize that column; double-click it to reset all.
+        (function () {
+          var table = document.currentScript.previousElementSibling.querySelector(".cv-certs");
+          var MIN = 48;
+          function freeze() {
+            if (table.classList.contains("is-resized")) return;
+            var ths = table.querySelectorAll("th");
+            var widths = Array.prototype.map.call(ths, function (th) { return th.offsetWidth; });
+            ths.forEach(function (th, i) { th.style.width = widths[i] + "px"; });
+            table.classList.add("is-resized");
+          }
+          function syncWidth() {
+            var total = 0;
+            table.querySelectorAll("th").forEach(function (th) { total += parseFloat(th.style.width); });
+            table.style.width = total + "px";
+          }
+          table.querySelectorAll(".cv-col-resizer").forEach(function (handle) {
+            var th = handle.parentElement;
+            handle.addEventListener("pointerdown", function (e) {
+              e.preventDefault();
+              freeze();
+              syncWidth();
+              var startX = e.clientX, startW = th.offsetWidth;
+              handle.classList.add("is-active");
+              handle.setPointerCapture(e.pointerId);
+              function move(ev) {
+                th.style.width = Math.max(MIN, startW + ev.clientX - startX) + "px";
+                syncWidth();
+              }
+              function up() {
+                handle.classList.remove("is-active");
+                handle.removeEventListener("pointermove", move);
+                handle.removeEventListener("pointerup", up);
+                handle.removeEventListener("pointercancel", up);
+              }
+              handle.addEventListener("pointermove", move);
+              handle.addEventListener("pointerup", up);
+              handle.addEventListener("pointercancel", up);
+            });
+            handle.addEventListener("dblclick", function () {
+              table.classList.remove("is-resized");
+              table.style.width = "";
+              table.querySelectorAll("th").forEach(function (h) { h.style.width = ""; });
+            });
+          });
+        })();
+      </script>
 
     {%- elsif section.type == "tags" %}
       {%- for group in section.items %}

@@ -9,6 +9,9 @@
 #             (shown under Patents).
 #   authors:  list of names. Any name matching `author_name` below is bolded.
 #   venue:    journal, conference, publisher, or (for patents) the filing office.
+#   status:   short status line shown before the published date and
+#             application number, e.g. "Patent Pending".
+#             Update or remove it once the patent is granted.
 #   published: full filing/publication date, shown next to application_number.
 #   application_number: patent application number.
 #   abstract: shown behind a collapsible "abstract" toggle
@@ -62,6 +65,7 @@ publications:
       - Dhanesh Ramdas Walte
       - Nilesh Jadhav
     year: 2023
+    status: Patent Pending
     application_number: "202321038209"
     venue: Office of the Controller General of Patents, Designs & Trade Marks, Department for Promotion of Industry and Internal Trade, Ministry of Commerce & Industry, Government of India
     abstract: >-

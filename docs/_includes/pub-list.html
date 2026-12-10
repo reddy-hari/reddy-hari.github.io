@@ -27,8 +27,10 @@
 
     {%- if pub.venue %}<div class="pub-venue">{{ pub.venue }}</div>{% endif -%}
 
-    {%- if pub.published or pub.application_number %}
+    {%- if pub.status or pub.published or pub.application_number %}
     <div class="pub-meta">
+      {%- if pub.status %}{{ pub.status }}{% endif -%}
+      {%- if pub.status %}{% if pub.published or pub.application_number %} &middot; {% endif %}{% endif -%}
       {%- if pub.published %}Published {{ pub.published }}{% endif -%}
       {%- if pub.published and pub.application_number %} &middot; {% endif -%}
       {%- if pub.application_number %}Application No. {{ pub.application_number }}{% endif -%}

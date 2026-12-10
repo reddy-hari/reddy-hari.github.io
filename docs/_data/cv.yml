@@ -71,7 +71,7 @@ sections:
         description:
           - Built internal tooling and data pipelines that transformed raw, undelimited data into standardized, analytics-ready reports powering business intelligence and reporting across the organization.
           - Developed query engine and ETL features that let technical teams define custom data flows, combine multiple sources, and process large-scale datasets efficiently.
-          - Drove delivery while collaborating cross-functionally to improve data accessibility and reliability. in an Agile Scrum environment.
+          - Drove delivery while collaborating cross-functionally to improve data accessibility and reliability in an Agile Scrum environment.
           - Maintained exceptional quality standards, achieving 90% test coverage and keeping post-release defects under 5%.
         tags:
           [
@@ -192,22 +192,22 @@ sections:
         expires: May 2027
         url: https://www.credly.com/badges/20691535-9c89-407a-a6fa-739443d094c6/public_url
       - title: Microservices - Fundamentals
-        issuer: Coursera — IBM
+        issuer: Coursera | IBM
         date: June 2020
         # expires:
         url: https://coursera.org/share/543299b484c1e81288797c7a791f8154
       - title: Using Python to Access Web Data
-        issuer: Coursera — University of Michigan
+        issuer: Coursera | University of Michigan
         date: December 2016
         # expires:
         url: https://coursera.org/share/1c7ee9340bf8c566ff6f850775eb0e91
       - title: Python Data Structures
-        issuer: Coursera — University of Michigan
+        issuer: Coursera | University of Michigan
         date: November 2016
         # expires:
         url: https://coursera.org/share/c29ca2d5f90c5dea42d06d5faedf0393
       - title: Programming for Everybody
-        issuer: Coursera — University of Michigan
+        issuer: Coursera | University of Michigan
         date: November 2016
         # expires:
         url: https://coursera.org/share/d74d36f63a080a4bcc16b691f3c2ff79
